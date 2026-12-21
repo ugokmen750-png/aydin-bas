@@ -638,6 +638,44 @@ html:not(.js) .acilis, .acilis-goruldu .acilis, .az-hareket .acilis { display: n
 .sosyal__diger .ikon { --zemin: var(--ters-zemin); }
 
 /* ============================================================
+   KIRMIZI DESEN — boş alanlarda dalgalı porteler, notalar, ses kaydı + plak halkaları
+   ============================================================ */
+.desen {
+  --desen-g: 1600px; --desen-y: 1000px;
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,.55) 30%, rgba(0,0,0,.55) 70%, #000 100%);
+  mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,.55) 30%, rgba(0,0,0,.55) 70%, #000 100%);
+}
+.desen::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; right: calc(-1 * var(--desen-g));
+  background: url(../img/desen-muzik.svg) 0 0 / var(--desen-g) var(--desen-y) repeat;
+  opacity: .34;
+  animation: desen-akis 140s linear infinite;
+}
+[data-tema="acik"] .desen::before { opacity: .24; }
+@keyframes desen-akis { from { translate: calc(-1 * var(--desen-g)) 0; } to { translate: 0 0; } }
+.az-hareket .desen::before { animation: none; }
+
+/* bölüm kenarlarında yarım görünen dev plak oluğu halkaları */
+.bolum:not(.bolum--ters):not(.bolum--klip)::before,
+.bolum--klip::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  width: clamp(380px, 46vw, 760px); aspect-ratio: 1; border-radius: 50%;
+  top: clamp(40px, 8vw, 120px); right: calc(-1 * clamp(190px, 23vw, 380px));
+  background:
+    radial-gradient(circle, transparent 0 17%, rgba(227, 18, 31, .55) 17.3% 17.9%, transparent 18.2%),
+    repeating-radial-gradient(circle, transparent 0 7px, rgba(227, 18, 31, .5) 7px 8px);
+  opacity: .3;
+  -webkit-mask-image: radial-gradient(circle, #000 35%, transparent 71%);
+  mask-image: radial-gradient(circle, #000 35%, transparent 71%);
+}
+#muzikleri::before { right: auto; left: calc(-1 * clamp(190px, 23vw, 380px)); top: auto; bottom: 6%; }
+#satilik::before { right: auto; left: calc(-1 * clamp(190px, 23vw, 380px)); }
+.bolum--klip::before { top: 0; }
+[data-tema="acik"] .bolum::before { opacity: .2; }
+@media (max-width: 720px) { .desen { --desen-g: 1120px; --desen-y: 700px; } .desen::before { opacity: .26; } .bolum::before { opacity: .2 !important; } }
+
+/* ============================================================
    ALT BİLGİ
    ============================================================ */
 .alt { padding: clamp(80px, 10vw, 140px) var(--kenar) 36px; overflow: hidden; }

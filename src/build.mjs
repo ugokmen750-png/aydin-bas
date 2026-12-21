@@ -181,6 +181,7 @@ ${sprite}
 </div>
 
 <div class="imlec" aria-hidden="true"><span class="imlec__nokta"></span><span class="imlec__halka"><span class="imlec__yazi"></span></span></div>
+<div class="desen" aria-hidden="true"></div>
 <div class="gren" aria-hidden="true"></div>
 
 <header class="ust">
