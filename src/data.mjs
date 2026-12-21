@@ -5,7 +5,7 @@
 export const site = {
   ad: "Aydın Baş",
   unvan: "Müzisyen · Söz yazarı · Prodüktör",
-  url: "", // alan adı gelince doldur (canonical, og:url, sitemap)
+  url: "https://ugokmen750-png.github.io/aydin-bas/", // kendi alan adı gelince değiştir (canonical, og:url, paylaşım görseli)
   aciklama:
     "Aydın Baş — 1987 Seydişehir doğumlu müzisyen, söz yazarı ve prodüktör. Bydin Sound ve Akustik Evim'in kurucusu. Şarkıları, yapımında yer aldığı eserler, klipler, canlı ve online dersler.",
 };

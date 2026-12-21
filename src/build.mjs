@@ -171,10 +171,22 @@ const html = `<!doctype html>
 <title>${esc(site.ad)} — ${esc(site.unvan)}</title>
 <meta name="description" content="${esc(site.aciklama)}">
 <meta name="theme-color" content="#0b0b0c">
+<link rel="canonical" href="${site.url}">
 <meta property="og:type" content="website">
-<meta property="og:title" content="${esc(site.ad)}">
-<meta property="og:description" content="${esc(site.aciklama)}">
-<meta property="og:image" content="img/kapak/lacin.webp">
+<meta property="og:site_name" content="${esc(site.ad)}">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:url" content="${site.url}">
+<meta property="og:title" content="${esc(site.ad)} — ${esc(site.unvan)}">
+<meta property="og:description" content="Şarkıları, yapımında yer aldığı eserler, klipler, canlı ve online dersler. Bydin Sound ve Akustik Evim'in kurucusu.">
+<meta property="og:image" content="${site.url}img/paylasim.jpg?v=${surum("public/img/paylasim.jpg")}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aydın Baş — Laçın kapağı ve plak, kırmızı-siyah">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(site.ad)} — ${esc(site.unvan)}">
+<meta name="twitter:description" content="Şarkılar, klipler, canlı ve online dersler.">
+<meta name="twitter:image" content="${site.url}img/paylasim.jpg?v=${surum("public/img/paylasim.jpg")}">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-latin.woff2" as="font" type="font/woff2" crossorigin>
