@@ -23,7 +23,7 @@
   }
   function git(hedef, hemen) {
     if (!hedef) return;
-    if (lenis) lenis.scrollTo(hedef, { offset: -96, duration: hemen ? 0 : 1.5, immediate: !!hemen, easing: function (x) { return 1 - Math.pow(1 - x, 4); } });
+    if (lenis) lenis.scrollTo(hedef, { offset: -96, duration: hemen ? 0 : 1.5, immediate: !!hemen, force: true, easing: function (x) { return 1 - Math.pow(1 - x, 4); } });
     else hedef.scrollIntoView({ behavior: az || hemen ? "auto" : "smooth" });
   }
 
@@ -91,7 +91,7 @@
   }
 
   /* ---------------- kategori sayfaları: #bölüm → kendi sayfası, perdeli geçiş ---------------- */
-  var SAYFALAR = ["ana", "muzikleri", "yapim", "klipler", "dersler", "satilik", "hakkimda", "sosyal"];
+  var SAYFALAR = ["ana", "muzikleri", "yapim", "klipler", "dersler", "satilik", "sosyal"];
   var SAYFA_AD = { ana: "Aydın Baş", muzikleri: "Müzikleri", yapim: "Yapımında Yer Aldıkları", klipler: "Klipler", dersler: "Dersler", satilik: "Satılık Aletler", hakkimda: "Hakkımda", sosyal: "Sosyal Medya" };
   var ilkBaslik = document.title;
   function sayfaBul(hash) {

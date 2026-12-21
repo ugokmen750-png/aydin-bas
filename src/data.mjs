@@ -17,6 +17,9 @@ export const linkler = {
   instagram: "https://www.instagram.com/bydinbas/",
   akustikEvim: "https://www.instagram.com/akustik_evim/",
   dm: "https://ig.me/m/bydinbas",
+  telefon: "+90 506 986 42 58",
+  tel: "tel:+905069864258",
+  whatsapp: "https://wa.me/905069864258",
 };
 
 const sp = (id) => `https://open.spotify.com/album/${id}`;
@@ -127,6 +130,7 @@ export const klipler = [
 export const dersler = {
   canli: {
     baslik: "Canlı Dersler",
+    adres: "Seydişehir",
     ozet: "Akustik Evim stüdyosunda, birebir ve yüz yüze. Enstrüman elinde, kulak sahnede.",
     liste: [
       { ad: "Piyano", ikon: "piyano", seviye: "Başlangıç → İleri", metin: "Klasik altyapıdan pop eşliğe; nota, armoni ve kendi şarkını çalmak." },

@@ -14,18 +14,21 @@
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/kapak/lacin.webp" as="image">
-<link rel="stylesheet" href="css/site.css?v=87a4bf17">
-<script src="js/tema.js?v=9313eea0"></script>
+<link rel="stylesheet" href="css/site.css?v=95a51b78">
+<script src="js/tema.js?v=4dbbb96d"></script>
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="vendor/Flip.min.js" defer></script>
 <script src="vendor/SplitText.min.js" defer></script>
 <script src="vendor/lenis.min.js" defer></script>
-<script src="js/site.js?v=413f9fb0" defer></script>
+<script src="js/site.js?v=24219bb8" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicGroup","name":"Aydın Baş","description":"Aydın Baş — 1987 Seydişehir doğumlu müzisyen, söz yazarı ve prodüktör. Bydin Sound ve Akustik Evim'in kurucusu. Şarkıları, yapımında yer aldığı eserler, klipler, canlı ve online dersler.","genre":["Türkçe pop","Akustik","Enstrümantal"],"sameAs":["https://open.spotify.com/artist/3QEAbhuAmO1qJut3lAHkgK","https://www.youtube.com/@Bydinbas","https://www.instagram.com/bydinbas/","https://music.apple.com/tr/artist/ayd%C4%B1n-ba%C5%9F/1556068556"]}</script>
 </head>
 <body>
 <svg class="sprite" width="0" height="0" aria-hidden="true">
+<symbol id="i-konum" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></g></symbol>
+<symbol id="i-telefon" viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.5 4-2 1.3a11 11 0 0 0 6.5 6.5l1.3-2 4 1.5v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="i-whatsapp" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4.2 19.8l1.1-3.9A8.2 8.2 0 1 1 8.4 19l-4.2.8Z"/><path d="M9.2 8.6c.2 2.6 2.3 4.9 5.1 5.4l1-1.2-1.7-.9-.8.7a4 4 0 0 1-2-2l.7-.8-.8-1.8-1.5.6Z" stroke-width="1.4"/></g></symbol>
 <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" fill="currentColor"/></symbol>
 <symbol id="i-gunes" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></g></symbol>
@@ -73,13 +76,7 @@
       <li><a href="#muzikleri" data-bolum="muzikleri">Müzikleri</a></li>
       <li><a href="#yapim" data-bolum="yapim">Yapımında Yer Aldıkları</a></li>
       <li><a href="#klipler" data-bolum="klipler">Klipler</a></li>
-      <li class="acilir">
-        <button class="acilir__dugme" type="button" aria-expanded="false" aria-controls="ders-alt" data-bolum="dersler">Dersler <svg class="ikon ikon--kucuk" aria-hidden="true"><use href="#i-asagi"/></svg></button>
-        <ul class="acilir__liste" id="ders-alt">
-          <li><a href="#canli-dersler" data-sekme="canli"><span class="acilir__nokta"></span>Canlı Dersler<small>Stüdyoda, yüz yüze</small></a></li>
-          <li><a href="#online-dersler" data-sekme="online"><span class="acilir__nokta"></span>Online Dersler<small>Görüntülü, birebir</small></a></li>
-        </ul>
-      </li>
+      <li><a href="#dersler" data-bolum="dersler">Dersler</a></li>
       <li><a href="#satilik" data-bolum="satilik">Satılık Aletler</a></li>
       <li><a href="#hakkimda" data-bolum="hakkimda">Hakkımda</a></li>
     </ul>
@@ -98,8 +95,7 @@
     <li><a href="#muzikleri">Müzikleri</a></li>
     <li><a href="#yapim">Yapımında Yer Aldıkları</a></li>
     <li><a href="#klipler">Klipler</a></li>
-    <li><a href="#canli-dersler" data-sekme="canli">Canlı Dersler</a></li>
-    <li><a href="#online-dersler" data-sekme="online">Online Dersler</a></li>
+    <li><a href="#dersler">Dersler</a></li>
     <li><a href="#satilik">Satılık Aletler</a></li>
     <li><a href="#hakkimda">Hakkımda</a></li>
     <li><a href="#sosyal">Sosyal Medya</a></li>
@@ -142,6 +138,27 @@
   <div class="serit__ic"><span>Gelincik</span><i></i><span>Frekans</span><i></i><span>Ay Özüm</span><i></i><span>Ada Çayı</span><i></i><span>Tütüm</span><i></i><span>Var Git Biraz da Sen Oyalan</span><i></i><span>Özlemek Sarılmak Kadar Kısa</span><i></i><span>Kekik</span><i></i><span>Yol</span><i></i><span>Hiç</span><i></i><span>Laçın</span><i></i><span>Ardıç</span><i></i><span>Renkler</span><i></i><span>Kalp Atışım</span><i></i><span>7 Gen</span><i></i><span>5 Gen Nergis</span><i></i><span>6 Gen</span><i></i><span>5 Gen Akustik</span><i></i><span>Yonca</span><i></i><span>Coin Moin</span><i></i><span>Gençgen</span><i></i><span>4 Gen</span><i></i><span>Üç Gen</span><i></i><span>Gelincik</span><i></i><span>Frekans</span><i></i><span>Ay Özüm</span><i></i><span>Ada Çayı</span><i></i><span>Tütüm</span><i></i><span>Var Git Biraz da Sen Oyalan</span><i></i><span>Özlemek Sarılmak Kadar Kısa</span><i></i><span>Kekik</span><i></i><span>Yol</span><i></i><span>Hiç</span><i></i><span>Laçın</span><i></i><span>Ardıç</span><i></i><span>Renkler</span><i></i><span>Kalp Atışım</span><i></i><span>7 Gen</span><i></i><span>5 Gen Nergis</span><i></i><span>6 Gen</span><i></i><span>5 Gen Akustik</span><i></i><span>Yonca</span><i></i><span>Coin Moin</span><i></i><span>Gençgen</span><i></i><span>4 Gen</span><i></i><span>Üç Gen</span><i></i></div>
 </div>
 
+
+<!-- ============ HAKKIMDA ============ -->
+<section class="bolum" id="hakkimda" aria-labelledby="b-hakkimda">
+  <div class="hakkinda">
+    <div class="hakkinda__resim">
+      <img src="img/kapak/yonca.webp" alt="Aydın Baş portresi, siyah beyaz" loading="lazy" width="640" height="640">
+      <span class="hakkinda__damga">Seydişehir · 1987</span>
+    </div>
+    <div class="hakkinda__metin">
+      <h2 class="baslik" id="b-hakkimda" data-bol>Hakkımda</h2>
+      <p>1987&#39;de Seydişehir&#39;de doğdu. Sahneye köy düğünlerinde çıktı; hem solistti hem enstrüman çalıyordu. İlk stüdyo deneyimini 2002&#39;de, Türk popüne yön veren isimlerden Ersay Üner ile yaşadı.</p><p>Çocukluğundan beri peşinde olduğu müziği daha geniş bir bakışla kurmak için 2005&#39;te Klasik Batı Müziği okudu; piyano ve armoni eğitimini Prof. Dr. Yusif Mirişli ile tamamladı.</p><p>2010&#39;da kendi stüdyosu Bydin Sound&#39;u kurdu. Film, belgesel, reklam, popüler ve klasik müzik projelerine imza attı. 2014&#39;te “Şükür Allaha” ile Londra&#39;da yaşayan, funky arabesk yapan EbruliMuharrem&#39;le tanıştı; yurt içinde ve dışında birlikte çalıştılar.</p><p>2021&#39;de ÜÇ-GEN&#39;le başlayan kendi serisini 4 Gen, 5 Gen, 6 Gen, 7 Gen ve Gençgen ile sürdürüyor; 8 Gen yolda. Bugün Akustik Evim&#39;de ders veriyor, kayıt alıyor, başkalarının şarkılarına söz, müzik ve düzenleme yazıyor. Kendini kısaca “music designer” diye tanımlıyor.</p>
+    </div>
+  </div>
+  <div class="sayilar">
+    <div class="sayi"><b><span data-sayac="24">0</span>+</b><span>yıl müzik</span></div><div class="sayi"><b><span data-sayac="23">0</span></b><span>kendi yayını</span></div><div class="sayi"><b><span data-sayac="29">0</span>,3 B</b><span>Instagram takipçisi</span></div><div class="sayi"><b><span data-sayac="300">0</span> B+</b><span>YouTube izlenmesi</span></div>
+  </div>
+  <ol class="zaman">
+    <span class="zaman__cizgi" aria-hidden="true"><span></span></span>
+    <li><b>1987</b><p>Seydişehir&#39;de doğdu.</p></li><li><b>2002</b><p>Ersay Üner ile ilk stüdyo çalışması.</p></li><li><b>2005</b><p>Klasik Batı Müziği; Prof. Dr. Yusif Mirişli ile piyano ve armoni.</p></li><li><b>2010</b><p>Bydin Sound stüdyosu kuruldu.</p></li><li><b>2014</b><p>EbruliMuharrem ile yurt içi ve yurt dışı projeler.</p></li><li><b>2015</b><p>Geniş Aile: Yapıştır film müziğinde düzenleme ve gitarlar.</p></li><li><b>2021</b><p>ÜÇ-GEN ile kendi serisi başladı; Gençgen ve 4 Gen.</p></li><li><b>2022</b><p>Ayşegül Topaç&#39;ın şiir albümü Sayfa 38&#39;in yapımı.</p></li><li><b>2024</b><p>7 Gen solo piyano, Renkler, Laçın, Kalp Atışım.</p></li><li><b>2025</b><p>Mutlu Keklik ile Biz Ney&#39;iz: Yol ve Hiç.</p></li><li><b>2026</b><p>Frekans albümü; 8 Gen hazırlıkta.</p></li>
+  </ol>
+</section>
 
 <!-- ============ KATEGORİLER ============ -->
 <section class="bolum kategoriler" id="kategoriler" aria-labelledby="b-kat">
@@ -1143,6 +1160,7 @@
   
   <div class="ders-panel" id="canli-dersler" role="tabpanel" aria-labelledby="sekme-canli" data-panel="canli" >
     <p class="ders-panel__ozet">Akustik Evim stüdyosunda, birebir ve yüz yüze. Enstrüman elinde, kulak sahnede.</p>
+    <div class="ders-bilgi"><span class="ders-bilgi__ikon"><svg class="ikon" aria-hidden="true"><use href="#i-konum"/></svg></span><span><small>Ders adresi</small><b>Seydişehir</b></span></div>
     <div class="ders-izgara">
   <article class="kart-ders">
     <span class="kart-ders__no" aria-hidden="true"><svg class="ikon ikon--buyuk" aria-hidden="true"><use href="#i-piyano"/></svg></span>
@@ -1190,6 +1208,8 @@
   
   <div class="ders-panel" id="online-dersler" role="tabpanel" aria-labelledby="sekme-online" data-panel="online" hidden>
     <p class="ders-panel__ozet">Nerede olursan ol; görüntülü, birebir ve ders sonrası kayıt dosyalarıyla.</p>
+    <div class="ders-bilgi"><span class="ders-bilgi__ikon"><svg class="ikon" aria-hidden="true"><use href="#i-telefon"/></svg></span><span><small>İletişim</small><b>+90 506 986 42 58</b></span>
+        <span class="ders-bilgi__dugmeler"><a class="dugme dugme--kirmizi miknatis" href="tel:+905069864258"><svg class="ikon" aria-hidden="true"><use href="#i-telefon"/></svg>Ara</a><a class="dugme dugme--cizgi miknatis" href="https://wa.me/905069864258" target="_blank" rel="noopener noreferrer"><svg class="ikon" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp'tan yaz</a></span></div>
     <div class="ders-izgara">
   <article class="kart-ders">
     <span class="kart-ders__no" aria-hidden="true"><svg class="ikon ikon--buyuk" aria-hidden="true"><use href="#i-piyano"/></svg></span>
@@ -1283,38 +1303,13 @@
       <a class="ok-link" href="https://ig.me/m/bydinbas" target="_blank" rel="noopener noreferrer" data-imlec="Sor">Fiyat ve durum sor <svg class="ikon" aria-hidden="true"><use href="#i-ok"/></svg></a>
     </article>
   </div>
-  <a class="sonraki" href="#hakkimda" data-imlec="Git">
-    <span class="sonraki__etiket">Sıradaki bölüm</span>
-    <span class="sonraki__ad">Hakkımda</span>
-    <span class="sonraki__ok"><svg class="ikon" aria-hidden="true"><use href="#i-ok"/></svg></span>
-  </a>
-</section>
-
-<!-- ============ HAKKIMDA ============ -->
-<section class="bolum" id="hakkimda" data-sayfa="hakkimda" aria-labelledby="b-hakkimda">
-  <div class="hakkinda">
-    <div class="hakkinda__resim">
-      <img src="img/kapak/yonca.webp" alt="Aydın Baş portresi, siyah beyaz" loading="lazy" width="640" height="640">
-      <span class="hakkinda__damga">Seydişehir · 1987</span>
-    </div>
-    <div class="hakkinda__metin">
-      <h2 class="baslik" id="b-hakkimda" data-bol>Hakkımda</h2>
-      <p>1987&#39;de Seydişehir&#39;de doğdu. Sahneye köy düğünlerinde çıktı; hem solistti hem enstrüman çalıyordu. İlk stüdyo deneyimini 2002&#39;de, Türk popüne yön veren isimlerden Ersay Üner ile yaşadı.</p><p>Çocukluğundan beri peşinde olduğu müziği daha geniş bir bakışla kurmak için 2005&#39;te Klasik Batı Müziği okudu; piyano ve armoni eğitimini Prof. Dr. Yusif Mirişli ile tamamladı.</p><p>2010&#39;da kendi stüdyosu Bydin Sound&#39;u kurdu. Film, belgesel, reklam, popüler ve klasik müzik projelerine imza attı. 2014&#39;te “Şükür Allaha” ile Londra&#39;da yaşayan, funky arabesk yapan EbruliMuharrem&#39;le tanıştı; yurt içinde ve dışında birlikte çalıştılar.</p><p>2021&#39;de ÜÇ-GEN&#39;le başlayan kendi serisini 4 Gen, 5 Gen, 6 Gen, 7 Gen ve Gençgen ile sürdürüyor; 8 Gen yolda. Bugün Akustik Evim&#39;de ders veriyor, kayıt alıyor, başkalarının şarkılarına söz, müzik ve düzenleme yazıyor. Kendini kısaca “music designer” diye tanımlıyor.</p>
-    </div>
-  </div>
-  <div class="sayilar">
-    <div class="sayi"><b><span data-sayac="24">0</span>+</b><span>yıl müzik</span></div><div class="sayi"><b><span data-sayac="23">0</span></b><span>kendi yayını</span></div><div class="sayi"><b><span data-sayac="29">0</span>,3 B</b><span>Instagram takipçisi</span></div><div class="sayi"><b><span data-sayac="300">0</span> B+</b><span>YouTube izlenmesi</span></div>
-  </div>
-  <ol class="zaman">
-    <span class="zaman__cizgi" aria-hidden="true"><span></span></span>
-    <li><b>1987</b><p>Seydişehir&#39;de doğdu.</p></li><li><b>2002</b><p>Ersay Üner ile ilk stüdyo çalışması.</p></li><li><b>2005</b><p>Klasik Batı Müziği; Prof. Dr. Yusif Mirişli ile piyano ve armoni.</p></li><li><b>2010</b><p>Bydin Sound stüdyosu kuruldu.</p></li><li><b>2014</b><p>EbruliMuharrem ile yurt içi ve yurt dışı projeler.</p></li><li><b>2015</b><p>Geniş Aile: Yapıştır film müziğinde düzenleme ve gitarlar.</p></li><li><b>2021</b><p>ÜÇ-GEN ile kendi serisi başladı; Gençgen ve 4 Gen.</p></li><li><b>2022</b><p>Ayşegül Topaç&#39;ın şiir albümü Sayfa 38&#39;in yapımı.</p></li><li><b>2024</b><p>7 Gen solo piyano, Renkler, Laçın, Kalp Atışım.</p></li><li><b>2025</b><p>Mutlu Keklik ile Biz Ney&#39;iz: Yol ve Hiç.</p></li><li><b>2026</b><p>Frekans albümü; 8 Gen hazırlıkta.</p></li>
-  </ol>
   <a class="sonraki" href="#sosyal" data-imlec="Git">
     <span class="sonraki__etiket">Sıradaki bölüm</span>
     <span class="sonraki__ad">Sosyal Medya</span>
     <span class="sonraki__ok"><svg class="ikon" aria-hidden="true"><use href="#i-ok"/></svg></span>
   </a>
 </section>
+
 
 <!-- ============ SOSYAL ============ -->
 <section class="bolum bolum--ters" id="sosyal" data-sayfa="sosyal" aria-labelledby="b-sosyal">

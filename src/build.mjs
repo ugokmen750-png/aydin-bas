@@ -38,7 +38,7 @@ const esc = (s) =>
 const ikon = (ad, sinif = "ikon") => `<svg class="${sinif}" aria-hidden="true"><use href="#i-${ad}"/></svg>`;
 
 // ---- kategori sayfaları ----
-const sayfaSira = ["muzikleri", "yapim", "klipler", "dersler", "satilik", "hakkimda", "sosyal"];
+const sayfaSira = ["muzikleri", "yapim", "klipler", "dersler", "satilik", "sosyal"];
 const sayfaAd = { ana: "Ana Sayfa", muzikleri: "Müzikleri", yapim: "Yapımında Yer Aldıkları", klipler: "Klipler", dersler: "Dersler", satilik: "Satılık Aletler", hakkimda: "Hakkımda", sosyal: "Sosyal Medya" };
 const kategoriler = [
   { id: "muzikleri", img: "klip/lacin-1", alt: () => `${muzikler.length} yayın · kendi sesiyle` },
@@ -115,6 +115,10 @@ const dersKart = (d, i) => `
 const dersPanel = (anahtar, d) => `
   <div class="ders-panel" id="${anahtar === "canli" ? "canli-dersler" : "online-dersler"}" role="tabpanel" aria-labelledby="sekme-${anahtar}" data-panel="${anahtar}" ${anahtar === "online" ? "hidden" : ""}>
     <p class="ders-panel__ozet">${esc(d.ozet)}</p>
+    ${anahtar === "canli"
+      ? `<div class="ders-bilgi"><span class="ders-bilgi__ikon">${ikon("konum")}</span><span><small>Ders adresi</small><b>${esc(d.adres)}</b></span></div>`
+      : `<div class="ders-bilgi"><span class="ders-bilgi__ikon">${ikon("telefon")}</span><span><small>İletişim</small><b>${esc(linkler.telefon)}</b></span>
+        <span class="ders-bilgi__dugmeler"><a class="dugme dugme--kirmizi miknatis" href="${linkler.tel}">${ikon("telefon")}Ara</a><a class="dugme dugme--cizgi miknatis" href="${linkler.whatsapp}" ${dis}>${ikon("whatsapp")}WhatsApp'tan yaz</a></span></div>`}
     <div class="ders-izgara">${d.liste.map(dersKart).join("")}</div>
   </div>`;
 
@@ -122,6 +126,9 @@ const isimHarf = (s) => esc(s);
 
 // ---------- SVG sprite ----------
 const sprite = `<svg class="sprite" width="0" height="0" aria-hidden="true">
+<symbol id="i-konum" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></g></symbol>
+<symbol id="i-telefon" viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.5 4-2 1.3a11 11 0 0 0 6.5 6.5l1.3-2 4 1.5v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="i-whatsapp" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4.2 19.8l1.1-3.9A8.2 8.2 0 1 1 8.4 19l-4.2.8Z"/><path d="M9.2 8.6c.2 2.6 2.3 4.9 5.1 5.4l1-1.2-1.7-.9-.8.7a4 4 0 0 1-2-2l.7-.8-.8-1.8-1.5.6Z" stroke-width="1.4"/></g></symbol>
 <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" fill="currentColor"/></symbol>
 <symbol id="i-gunes" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></g></symbol>
@@ -216,13 +223,7 @@ ${sprite}
       <li><a href="#muzikleri" data-bolum="muzikleri">Müzikleri</a></li>
       <li><a href="#yapim" data-bolum="yapim">Yapımında Yer Aldıkları</a></li>
       <li><a href="#klipler" data-bolum="klipler">Klipler</a></li>
-      <li class="acilir">
-        <button class="acilir__dugme" type="button" aria-expanded="false" aria-controls="ders-alt" data-bolum="dersler">Dersler ${ikon("asagi", "ikon ikon--kucuk")}</button>
-        <ul class="acilir__liste" id="ders-alt">
-          <li><a href="#canli-dersler" data-sekme="canli"><span class="acilir__nokta"></span>Canlı Dersler<small>Stüdyoda, yüz yüze</small></a></li>
-          <li><a href="#online-dersler" data-sekme="online"><span class="acilir__nokta"></span>Online Dersler<small>Görüntülü, birebir</small></a></li>
-        </ul>
-      </li>
+      <li><a href="#dersler" data-bolum="dersler">Dersler</a></li>
       <li><a href="#satilik" data-bolum="satilik">Satılık Aletler</a></li>
       <li><a href="#hakkimda" data-bolum="hakkimda">Hakkımda</a></li>
     </ul>
@@ -241,8 +242,7 @@ ${sprite}
     <li><a href="#muzikleri">Müzikleri</a></li>
     <li><a href="#yapim">Yapımında Yer Aldıkları</a></li>
     <li><a href="#klipler">Klipler</a></li>
-    <li><a href="#canli-dersler" data-sekme="canli">Canlı Dersler</a></li>
-    <li><a href="#online-dersler" data-sekme="online">Online Dersler</a></li>
+    <li><a href="#dersler">Dersler</a></li>
     <li><a href="#satilik">Satılık Aletler</a></li>
     <li><a href="#hakkimda">Hakkımda</a></li>
     <li><a href="#sosyal">Sosyal Medya</a></li>
@@ -285,6 +285,27 @@ ${sprite}
   <div class="serit__ic">${[...seridAdlar, ...seridAdlar].map((a) => `<span>${esc(a)}</span><i></i>`).join("")}</div>
 </div>
 
+
+<!-- ============ HAKKIMDA ============ -->
+<section class="bolum" id="hakkimda" aria-labelledby="b-hakkimda">
+  <div class="hakkinda">
+    <div class="hakkinda__resim">
+      <img src="img/kapak/yonca.webp" alt="Aydın Baş portresi, siyah beyaz" loading="lazy" width="640" height="640">
+      <span class="hakkinda__damga">Seydişehir · 1987</span>
+    </div>
+    <div class="hakkinda__metin">
+      <h2 class="baslik" id="b-hakkimda" data-bol>Hakkımda</h2>
+      ${hakkinda.paragraflar.map((p) => `<p>${esc(p)}</p>`).join("")}
+    </div>
+  </div>
+  <div class="sayilar">
+    ${hakkinda.sayilar.map((s) => `<div class="sayi"><b><span data-sayac="${s.deger}">0</span>${esc(s.ek)}</b><span>${esc(s.etiket)}</span></div>`).join("")}
+  </div>
+  <ol class="zaman">
+    <span class="zaman__cizgi" aria-hidden="true"><span></span></span>
+    ${hakkinda.zaman.map((z) => `<li><b>${z.yil}</b><p>${esc(z.metin)}</p></li>`).join("")}
+  </ol>
+</section>
 
 <!-- ============ KATEGORİLER ============ -->
 <section class="bolum kategoriler" id="kategoriler" aria-labelledby="b-kat">
@@ -412,27 +433,6 @@ ${sprite}
   ${sonraki("satilik")}
 </section>
 
-<!-- ============ HAKKIMDA ============ -->
-<section class="bolum" id="hakkimda" data-sayfa="hakkimda" aria-labelledby="b-hakkimda">
-  <div class="hakkinda">
-    <div class="hakkinda__resim">
-      <img src="img/kapak/yonca.webp" alt="Aydın Baş portresi, siyah beyaz" loading="lazy" width="640" height="640">
-      <span class="hakkinda__damga">Seydişehir · 1987</span>
-    </div>
-    <div class="hakkinda__metin">
-      <h2 class="baslik" id="b-hakkimda" data-bol>Hakkımda</h2>
-      ${hakkinda.paragraflar.map((p) => `<p>${esc(p)}</p>`).join("")}
-    </div>
-  </div>
-  <div class="sayilar">
-    ${hakkinda.sayilar.map((s) => `<div class="sayi"><b><span data-sayac="${s.deger}">0</span>${esc(s.ek)}</b><span>${esc(s.etiket)}</span></div>`).join("")}
-  </div>
-  <ol class="zaman">
-    <span class="zaman__cizgi" aria-hidden="true"><span></span></span>
-    ${hakkinda.zaman.map((z) => `<li><b>${z.yil}</b><p>${esc(z.metin)}</p></li>`).join("")}
-  </ol>
-  ${sonraki("hakkimda")}
-</section>
 
 <!-- ============ SOSYAL ============ -->
 <section class="bolum bolum--ters" id="sosyal" data-sayfa="sosyal" aria-labelledby="b-sosyal">

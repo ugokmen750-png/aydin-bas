@@ -601,6 +601,11 @@ html:not(.js) .acilis, .acilis-goruldu .acilis, .az-hareket .acilis { display: n
 .sekmeler__isaret { position: absolute; z-index: 0; top: 6px; bottom: 6px; left: 0; width: 0; border-radius: 15px; background: var(--kirmizi); transition: translate .55s var(--yay), width .55s var(--yay); }
 .ders-panel[hidden] { display: none; }
 .ders-panel__ozet { font-size: 1.15rem; max-width: 60ch; margin-bottom: 28px; }
+.ders-bilgi { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin: -6px 0 30px; padding: 16px 18px; border-radius: var(--r-m); border: 1px solid var(--cizgi); background: color-mix(in srgb, var(--zemin-2) 70%, transparent); max-width: 760px; }
+.ders-bilgi__ikon { width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center; background: color-mix(in srgb, var(--kirmizi) 14%, transparent); color: var(--kirmizi); flex: none; }
+.ders-bilgi small { display: block; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--yazi-2); }
+.ders-bilgi b { font-family: var(--f-baslik); font-weight: 800; font-stretch: 110%; font-size: 1.2rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.ders-bilgi__dugmeler { display: flex; flex-wrap: wrap; gap: 10px; margin-left: auto; }
 .ders-izgara { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 86vw), 1fr)); gap: 18px; }
 .kart-ders {
   position: relative; display: flex; flex-direction: column; gap: 12px;
@@ -731,7 +736,6 @@ html:not(.js) .acilis, .acilis-goruldu .acilis, .az-hareket .acilis { display: n
 [data-gorunum="klipler"] [data-sayfa="klipler"],
 [data-gorunum="dersler"] [data-sayfa="dersler"],
 [data-gorunum="satilik"] [data-sayfa="satilik"],
-[data-gorunum="hakkimda"] [data-sayfa="hakkimda"],
 [data-gorunum="sosyal"] [data-sayfa="sosyal"] { display: block; }
 .js .bolum[data-sayfa] { padding-top: clamp(128px, 13vw, 190px); min-height: 78vh; }
 .js .bolum--ters[data-sayfa] { padding-top: clamp(128px, 13vw, 190px); }
