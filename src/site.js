@@ -204,7 +204,6 @@
     var yeni = d.getAttribute("data-tema") === "acik" ? "koyu" : "acik";
     var uygula = function () {
       d.setAttribute("data-tema", yeni);
-      try { localStorage.setItem("tema", yeni); } catch (x) {}
       temaEtiket();
     };
     if (!document.startViewTransition || az) { uygula(); return; }
