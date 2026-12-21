@@ -475,7 +475,7 @@ ${sprite}
   <p class="alt__dev" aria-label="Aydın Baş">${[..."AYDIN BAŞ"].map((h) => (h === " " ? '<span class="bosluk"> </span>' : `<span>${isimHarf(h)}</span>`)).join("")}</p>
   <div class="alt__satir">
     <span>© ${new Date().getFullYear()} Aydın Baş · Bydin Sound</span>
-    <a href="${linkler.dm}" ${dis}>İş birliği ve dersler için yaz</a>
+    <a href="${linkler.whatsapp}" ${dis}>İş birliği ve dersler için yaz</a>
     <a href="#ana" class="alt__yukari" data-yukari>Başa dön ${ikon("ok")}</a>
   </div>
 </footer>
