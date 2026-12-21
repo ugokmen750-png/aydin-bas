@@ -70,7 +70,7 @@
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 ::view-transition-old(root) { z-index: 1; }
 ::view-transition-new(root) { z-index: 2; }
-.tema-gecis body, .tema-gecis .ters-panel { transition: none; }
+.tema-gecis body { transition: none; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 110px; overflow-x: clip; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
@@ -513,23 +513,8 @@ html:not(.js) .acilis, .acilis-goruldu .acilis, .az-hareket .acilis { display: n
 /* ============================================================
    TERS PANEL — koyu temada beyaz, açık temada siyah
    ============================================================ */
-.bolum--ters { max-width: none; padding-left: clamp(8px, 1.6vw, 24px); padding-right: clamp(8px, 1.6vw, 24px); }
-.ters-panel {
-  --zemin-2: var(--ters-zemin-2);
-  --zemin-3: color-mix(in srgb, var(--ters-yazi) 7%, var(--ters-zemin));
-  --yazi: var(--ters-yazi);
-  --yazi-2: var(--ters-yazi-2);
-  --cizgi: color-mix(in srgb, var(--ters-yazi) 11%, transparent);
-  max-width: 1500px; margin: 0 auto;
-  background: var(--ters-zemin); color: var(--ters-yazi);
-  border: 1px solid var(--cizgi);
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--kirmizi) 35%, transparent), var(--golge);
-  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-  border-radius: var(--r-xl);
-  padding: clamp(50px, 7vw, 110px) clamp(20px, 5vw, 90px);
-  transition: background-color .5s var(--yay-2), color .5s var(--yay-2);
-  transform-origin: 50% 0;
-}
+/* Yapım ve Sosyal bölümleri ayrı panel/katman olmadan, doğrudan sitenin arka planında */
+.ters-panel { display: block; }
 .rol-ozet { display: flex; flex-wrap: wrap; gap: 10px; }
 .rol-ozet span { padding: 10px 16px; border-radius: 14px; background: var(--zemin-3); font-size: .92rem; color: var(--yazi-2); }
 .rol-ozet b { color: var(--kirmizi); font-family: var(--f-baslik); font-size: 1.15rem; margin-right: 4px; }
@@ -638,7 +623,7 @@ html:not(.js) .acilis, .acilis-goruldu .acilis, .az-hareket .acilis { display: n
 .sosyal__diger { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 .sosyal__diger a { display: inline-flex; align-items: center; gap: 9px; padding: 12px 18px; border-radius: 16px; background: var(--zemin-3); font-weight: 600; transition: background-color .3s, color .3s, translate .4s var(--yay); }
 .sosyal__diger a:hover { background: var(--kirmizi); color: #fff; translate: 0 -3px; }
-.sosyal__diger .ikon { --zemin: var(--ters-zemin); }
+.sosyal__diger .ikon { --zemin: var(--zemin); }
 
 /* ============================================================
    KIRMIZI DESEN — boş alanlarda dalgalı porteler, notalar, ses kaydı + plak halkaları
@@ -660,7 +645,7 @@ html:not(.js) .acilis, .acilis-goruldu .acilis, .az-hareket .acilis { display: n
 .az-hareket .desen::before { animation: none; }
 
 /* bölüm kenarlarında yarım görünen dev plak oluğu halkaları */
-.bolum:not(.bolum--ters):not(.bolum--klip)::before,
+.bolum:not(.bolum--klip)::before,
 .bolum--klip::before {
   content: ""; position: absolute; z-index: -1; pointer-events: none;
   width: clamp(380px, 46vw, 760px); aspect-ratio: 1; border-radius: 50%;
