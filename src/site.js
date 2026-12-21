@@ -330,22 +330,60 @@
     gsap.fromTo(".ders-giris__resim img", { yPercent: -8 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: ".ders-giris", start: "top bottom", end: "bottom top", scrub: true } });
   }
 
-  /* ---------------- klip kareleri: yatay sabitlenmiş akış ---------------- */
-  var mm = gsap.matchMedia();
-  mm.add("(min-width: 721px) and (prefers-reduced-motion: no-preference)", function () {
-    var seritEl = $(".kare-serit");
-    var pin = $(".kare-pin");
-    var mesafe = function () { return Math.max(0, seritEl.scrollWidth - innerWidth); };
-    var akis = gsap.to(seritEl, {
-      x: function () { return -mesafe(); }, ease: "none",
-      scrollTrigger: { trigger: pin, start: "center center", end: function () { return "+=" + mesafe(); }, pin: true, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1 },
+  /* ---------------- klip kareleri: kendi içinde yatay kayan şerit (sayfayı kilitlemez) ---------------- */
+  var pin = $(".kare-pin");
+  if (pin) {
+    var oklar = $$(".kare-ok");
+    var okDurum = function () {
+      var son = pin.scrollWidth - pin.clientWidth - 4;
+      oklar.forEach(function (o) { o.disabled = o.dataset.yon === "-1" ? pin.scrollLeft <= 4 : pin.scrollLeft >= son; });
+    };
+    var kareGenislik = function () { var k = $(".kare", pin); return k ? k.getBoundingClientRect().width + 24 : 400; };
+    oklar.forEach(function (o) {
+      o.addEventListener("click", function () { pin.scrollBy({ left: +o.dataset.yon * kareGenislik(), behavior: az ? "auto" : "smooth" }); });
     });
-    $$(".kare", seritEl).forEach(function (k, i) {
-      var img = $("img", k);
-      gsap.fromTo(img, { xPercent: -7 }, { xPercent: 7, ease: "none", scrollTrigger: { trigger: k, containerAnimation: akis, start: "left right", end: "right left", scrub: true } });
-      gsap.fromTo(k, { y: i % 2 ? 60 : -40, rotate: i % 2 ? 2 : -2 }, { y: i % 2 ? -40 : 50, rotate: i % 2 ? -1.5 : 1.5, ease: "none", scrollTrigger: { trigger: k, containerAnimation: akis, start: "left right", end: "right left", scrub: true } });
+    pin.addEventListener("scroll", okDurum, { passive: true });
+    window.addEventListener("resize", okDurum);
+    okDurum();
+
+    // Fareyle sürükleyerek gezme (dokunmatikte tarayıcının kendi kaydırması çalışır)
+    var surukle = null;
+    pin.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      surukle = { x: e.clientX, sol: pin.scrollLeft, hareket: false, hiz: 0, sonX: e.clientX };
     });
-  });
+    window.addEventListener("pointermove", function (e) {
+      if (!surukle) return;
+      var dx = e.clientX - surukle.x;
+      if (!surukle.hareket && Math.abs(dx) > 6) { surukle.hareket = true; pin.classList.add("surukleniyor"); }
+      if (surukle.hareket) {
+        surukle.hiz = e.clientX - surukle.sonX; surukle.sonX = e.clientX;
+        pin.scrollLeft = surukle.sol - dx;
+      }
+    });
+    window.addEventListener("pointerup", function () {
+      if (!surukle) return;
+      var s = surukle; surukle = null;
+      if (!s.hareket) return;
+      if (az) { pin.classList.remove("surukleniyor"); return; }
+      gsap.to(pin, { scrollLeft: pin.scrollLeft - s.hiz * 14, duration: 0.9, ease: "power3.out", onComplete: function () { pin.classList.remove("surukleniyor"); } });
+    });
+
+    if (!az) {
+      // Kareler görünür olunca yandan süzülerek gelir; görüntü içinde hafif paralaks
+      gsap.from($$(".kare", pin), { x: 120, opacity: 0, duration: 1.2, stagger: 0.08, clearProps: "transform,opacity", scrollTrigger: { trigger: pin, start: "top 85%" } });
+      var paralaks = function () {
+        var g = innerWidth;
+        $$(".kare__ic img", pin).forEach(function (img) {
+          var r = img.parentNode.getBoundingClientRect();
+          var p = (r.left + r.width / 2) / g - 0.5;
+          img.style.transform = "translateX(" + (-p * 7).toFixed(2) + "%)";
+        });
+      };
+      pin.addEventListener("scroll", function () { requestAnimationFrame(paralaks); }, { passive: true });
+      paralaks();
+    }
+  }
 
   /* ---------------- filtre (GSAP Flip) ---------------- */
   var filtre = $(".filtre");

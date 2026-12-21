@@ -280,10 +280,14 @@ ${sprite}
   <div class="bolum__bas">
     <div>
       <h2 class="baslik" id="b-klip" data-bol>Klipler</h2>
-      <p class="bolum__ozet">Kırmızı perde, mor sis, spot ışıkları. Kliplerinden kareler; aşağı kaydırdıkça yana akar.</p>
+      <p class="bolum__ozet">Kırmızı perde, mor sis, spot ışıkları. Kliplerinden kareler; sürükle ya da oklarla gez.</p>
+    </div>
+    <div class="kare-oklar">
+      <button type="button" class="kare-ok kare-ok--geri" data-yon="-1" aria-label="Önceki kareler">${ikon("ok")}</button>
+      <button type="button" class="kare-ok" data-yon="1" aria-label="Sonraki kareler">${ikon("ok")}</button>
     </div>
   </div>
-  <div class="kare-pin">
+  <div class="kare-pin" data-lenis-prevent-horizontal tabindex="0" aria-label="Klip kareleri, yatay kaydırılır">
     <div class="kare-serit">
       ${kareler.map((k, i) => `<figure class="kare${i % 3 === 1 ? " kare--dik" : ""}">
         <button type="button" class="kare__dugme" data-yt="${k.yt}" data-imlec="İzle" aria-label="${esc(k.sarki)} klibini izle">

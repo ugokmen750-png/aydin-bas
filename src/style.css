@@ -467,9 +467,29 @@ html:not(.js) .acilis, .acilis-goruldu .acilis, .az-hareket .acilis { display: n
    ============================================================ */
 .bolum--klip { max-width: none; padding-left: 0; padding-right: 0; }
 .bolum--klip > .bolum__bas, .klip-izgara { max-width: var(--genis); margin-left: auto; margin-right: auto; padding-left: var(--kenar); padding-right: var(--kenar); }
-.kare-pin { overflow: hidden; }
-.kare-serit { display: flex; align-items: center; gap: clamp(16px, 2vw, 28px); padding: 10px var(--kenar) 20px; width: max-content; }
-.kare { margin: 0; flex: none; width: clamp(300px, 44vw, 680px); }
+.kare-pin {
+  overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity; scroll-padding-inline: var(--kenar);
+  scrollbar-width: none; cursor: grab;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+.kare-pin::-webkit-scrollbar { display: none; }
+.kare-pin.surukleniyor { cursor: grabbing; scroll-snap-type: none; }
+.kare-pin.surukleniyor .kare__dugme { pointer-events: none; }
+.kare-pin:focus-visible { outline-offset: -4px; }
+.kare-serit { display: flex; align-items: center; gap: clamp(16px, 2vw, 28px); padding: 30px var(--kenar) 40px; width: max-content; }
+.kare { margin: 0; flex: none; width: clamp(300px, 44vw, 680px); scroll-snap-align: start; }
+.kare-oklar { display: flex; gap: 10px; }
+.kare-ok {
+  width: 54px; height: 54px; border-radius: 18px; display: grid; place-items: center;
+  background: var(--zemin-2); border: 1px solid var(--cizgi);
+  transition: background-color .3s, color .3s, border-color .3s, opacity .3s, scale .4s var(--yay);
+}
+.kare-ok:hover:not(:disabled) { background: var(--kirmizi); border-color: var(--kirmizi); color: #fff; }
+.kare-ok:active:not(:disabled) { scale: .92; }
+.kare-ok:disabled { opacity: .35; cursor: default; }
+.kare-ok--geri .ikon { rotate: 180deg; }
 .kare--dik { width: clamp(220px, 24vw, 360px); }
 .kare__dugme { display: block; width: 100%; border-radius: var(--r-l); overflow: hidden; }
 .kare__ic { display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--r-l); background: var(--zemin-3); }
@@ -683,9 +703,9 @@ html:not(.js) .acilis, .acilis-goruldu .acilis, .az-hareket .acilis { display: n
   .menu__ad { font-size: .96rem; }
   .giris { min-height: auto; padding-bottom: 80px; }
   .giris__asagi { display: none; }
-  .kare-pin { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-  .kare-pin::-webkit-scrollbar { display: none; }
+  .kare-pin { scroll-snap-type: x mandatory; }
   .kare { width: 82vw; scroll-snap-align: center; }
+  .kare-oklar { display: none; }
   .kare--dik { width: 62vw; }
   .sosyal { grid-template-columns: 1fr; }
   .filtre { width: 100%; }
