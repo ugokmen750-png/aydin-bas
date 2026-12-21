@@ -312,7 +312,7 @@
   topluBelir(".sosyal__kart", { y: 90 });
   topluBelir(".sosyal__diger li");
 
-  /* ---------------- ters paneller (beyaz/siyah) büyüyerek gelir ---------------- */
+  /* ---------------- vurgu panelleri büyüyerek gelir ---------------- */
   if (!az) {
     $$(".ters-panel").forEach(function (p) {
       gsap.fromTo(p, { scale: 0.9, borderRadius: 90 }, { scale: 1, borderRadius: 44, ease: "none", scrollTrigger: { trigger: p, start: "top bottom", end: "top 35%", scrub: true } });
