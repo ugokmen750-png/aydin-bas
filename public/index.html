@@ -14,14 +14,14 @@
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/kapak/lacin.webp" as="image">
-<link rel="stylesheet" href="css/site.css?v=71459cce">
-<script src="js/tema.js?v=5c63cfa5"></script>
+<link rel="stylesheet" href="css/site.css?v=87a4bf17">
+<script src="js/tema.js?v=9313eea0"></script>
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="vendor/Flip.min.js" defer></script>
 <script src="vendor/SplitText.min.js" defer></script>
 <script src="vendor/lenis.min.js" defer></script>
-<script src="js/site.js?v=461dcde5" defer></script>
+<script src="js/site.js?v=413f9fb0" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicGroup","name":"Aydın Baş","description":"Aydın Baş — 1987 Seydişehir doğumlu müzisyen, söz yazarı ve prodüktör. Bydin Sound ve Akustik Evim'in kurucusu. Şarkıları, yapımında yer aldığı eserler, klipler, canlı ve online dersler.","genre":["Türkçe pop","Akustik","Enstrümantal"],"sameAs":["https://open.spotify.com/artist/3QEAbhuAmO1qJut3lAHkgK","https://www.youtube.com/@Bydinbas","https://www.instagram.com/bydinbas/","https://music.apple.com/tr/artist/ayd%C4%B1n-ba%C5%9F/1556068556"]}</script>
 </head>
 <body>
@@ -92,7 +92,9 @@
 </header>
 
 <div class="mobil-menu" id="mobil-menu" hidden>
+  <div class="mobil-menu__isik" aria-hidden="true"><span></span><span></span><span></span></div>
   <ul>
+    <li><a href="#ana">Ana Sayfa</a></li>
     <li><a href="#muzikleri">Müzikleri</a></li>
     <li><a href="#yapim">Yapımında Yer Aldıkları</a></li>
     <li><a href="#klipler">Klipler</a></li>
@@ -102,11 +104,13 @@
     <li><a href="#hakkimda">Hakkımda</a></li>
     <li><a href="#sosyal">Sosyal Medya</a></li>
   </ul>
+  <p class="mobil-menu__alt"><a href="https://www.instagram.com/bydinbas/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.youtube.com/@Bydinbas" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://open.spotify.com/artist/3QEAbhuAmO1qJut3lAHkgK" target="_blank" rel="noopener noreferrer">Spotify</a></p>
   <button class="mobil-menu__kapat" type="button" aria-label="Menüyü kapat"><svg class="ikon" aria-hidden="true"><use href="#i-kapat"/></svg></button>
 </div>
 
 <main id="icerik">
 
+<div class="sayfa sayfa--ana" data-sayfa="ana">
 <!-- ============ GİRİŞ ============ -->
 <section class="giris" id="ana" aria-label="Giriş">
   <div class="giris__fon" aria-hidden="true">
@@ -131,15 +135,65 @@
       <p class="giris__kapak-yazi">Laçın · 2024</p>
     </div>
   </div>
-  <a class="giris__asagi" href="#muzikleri" aria-label="Aşağı kaydır"><span></span></a>
+  <a class="giris__asagi" href="#kategoriler" aria-label="Bölümlere in"><span></span></a>
 </section>
 
 <div class="serit" aria-hidden="true">
   <div class="serit__ic"><span>Gelincik</span><i></i><span>Frekans</span><i></i><span>Ay Özüm</span><i></i><span>Ada Çayı</span><i></i><span>Tütüm</span><i></i><span>Var Git Biraz da Sen Oyalan</span><i></i><span>Özlemek Sarılmak Kadar Kısa</span><i></i><span>Kekik</span><i></i><span>Yol</span><i></i><span>Hiç</span><i></i><span>Laçın</span><i></i><span>Ardıç</span><i></i><span>Renkler</span><i></i><span>Kalp Atışım</span><i></i><span>7 Gen</span><i></i><span>5 Gen Nergis</span><i></i><span>6 Gen</span><i></i><span>5 Gen Akustik</span><i></i><span>Yonca</span><i></i><span>Coin Moin</span><i></i><span>Gençgen</span><i></i><span>4 Gen</span><i></i><span>Üç Gen</span><i></i><span>Gelincik</span><i></i><span>Frekans</span><i></i><span>Ay Özüm</span><i></i><span>Ada Çayı</span><i></i><span>Tütüm</span><i></i><span>Var Git Biraz da Sen Oyalan</span><i></i><span>Özlemek Sarılmak Kadar Kısa</span><i></i><span>Kekik</span><i></i><span>Yol</span><i></i><span>Hiç</span><i></i><span>Laçın</span><i></i><span>Ardıç</span><i></i><span>Renkler</span><i></i><span>Kalp Atışım</span><i></i><span>7 Gen</span><i></i><span>5 Gen Nergis</span><i></i><span>6 Gen</span><i></i><span>5 Gen Akustik</span><i></i><span>Yonca</span><i></i><span>Coin Moin</span><i></i><span>Gençgen</span><i></i><span>4 Gen</span><i></i><span>Üç Gen</span><i></i></div>
 </div>
 
+
+<!-- ============ KATEGORİLER ============ -->
+<section class="bolum kategoriler" id="kategoriler" aria-labelledby="b-kat">
+  <div class="bolum__bas">
+    <div>
+      <h2 class="baslik" id="b-kat" data-bol>Bölümler</h2>
+      <p class="bolum__ozet">Şarkılar, yapımlar, klipler, dersler… Birini seç, sahne değişsin.</p>
+    </div>
+  </div>
+  <ul class="kat-izgara">
+    <li><a class="kat kat--muzikleri" href="#muzikleri" data-imlec="Git">
+      <span class="kat__resim"><img src="img/klip/lacin-1.webp" alt="" loading="lazy" decoding="async"></span>
+      <span class="kat__no">01</span>
+      <span class="kat__yazi"><span class="kat__ad">Müzikleri</span><span class="kat__alt">23 yayın · kendi sesiyle</span></span>
+      <span class="kat__ok"><svg class="ikon" aria-hidden="true"><use href="#i-ok"/></svg></span>
+    </a></li><li><a class="kat kat--yapim" href="#yapim" data-imlec="Git">
+      <span class="kat__resim"><img src="img/kapak/sayfa-39.webp" alt="" loading="lazy" decoding="async"></span>
+      <span class="kat__no">02</span>
+      <span class="kat__yazi"><span class="kat__ad">Yapımında Yer Aldıkları</span><span class="kat__alt">Söz, beste, beat</span></span>
+      <span class="kat__ok"><svg class="ikon" aria-hidden="true"><use href="#i-ok"/></svg></span>
+    </a></li><li><a class="kat kat--klipler" href="#klipler" data-imlec="Git">
+      <span class="kat__resim"><img src="img/klip/ozlemek-2.webp" alt="" loading="lazy" decoding="async"></span>
+      <span class="kat__no">03</span>
+      <span class="kat__yazi"><span class="kat__ad">Klipler</span><span class="kat__alt">Klipler ve kareler</span></span>
+      <span class="kat__ok"><svg class="ikon" aria-hidden="true"><use href="#i-ok"/></svg></span>
+    </a></li><li><a class="kat kat--dersler" href="#dersler" data-imlec="Git">
+      <span class="kat__resim"><img src="img/klip/kalp-4.webp" alt="" loading="lazy" decoding="async"></span>
+      <span class="kat__no">04</span>
+      <span class="kat__yazi"><span class="kat__ad">Dersler</span><span class="kat__alt">Canlı ve online</span></span>
+      <span class="kat__ok"><svg class="ikon" aria-hidden="true"><use href="#i-ok"/></svg></span>
+    </a></li><li><a class="kat kat--satilik" href="#satilik" data-imlec="Git">
+      <span class="kat__resim"><img src="img/klip/kalp-3.webp" alt="" loading="lazy" decoding="async"></span>
+      <span class="kat__no">05</span>
+      <span class="kat__yazi"><span class="kat__ad">Satılık Aletler</span><span class="kat__alt">Denenmiş enstrümanlar</span></span>
+      <span class="kat__ok"><svg class="ikon" aria-hidden="true"><use href="#i-ok"/></svg></span>
+    </a></li><li><a class="kat kat--hakkimda" href="#hakkimda" data-imlec="Git">
+      <span class="kat__resim"><img src="img/kapak/yonca.webp" alt="" loading="lazy" decoding="async"></span>
+      <span class="kat__no">06</span>
+      <span class="kat__yazi"><span class="kat__ad">Hakkımda</span><span class="kat__alt">Hikâye ve zaman çizgisi</span></span>
+      <span class="kat__ok"><svg class="ikon" aria-hidden="true"><use href="#i-ok"/></svg></span>
+    </a></li><li><a class="kat kat--sosyal" href="#sosyal" data-imlec="Git">
+      <span class="kat__resim"><img src="img/klip/yaktim-2.webp" alt="" loading="lazy" decoding="async"></span>
+      <span class="kat__no">07</span>
+      <span class="kat__yazi"><span class="kat__ad">Sosyal Medya</span><span class="kat__alt">Instagram ve YouTube</span></span>
+      <span class="kat__ok"><svg class="ikon" aria-hidden="true"><use href="#i-ok"/></svg></span>
+    </a></li>
+  </ul>
+</section>
+</div>
+
 <!-- ============ MÜZİKLERİ ============ -->
-<section class="bolum" id="muzikleri" aria-labelledby="b-muzik">
+<section class="bolum" id="muzikleri" data-sayfa="muzikleri" aria-labelledby="b-muzik">
   <div class="bolum__bas">
     <div>
       <h2 class="baslik" id="b-muzik" data-bol>Müzikleri</h2>
@@ -568,10 +622,15 @@
   <div class="spotify-cerceve">
     <iframe title="Aydın Baş — Spotify'da en çok dinlenenler" data-src="https://open.spotify.com/embed/artist/3QEAbhuAmO1qJut3lAHkgK?utm_source=generator&theme=0" width="100%" height="352" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
   </div>
+  <a class="sonraki" href="#yapim" data-imlec="Git">
+    <span class="sonraki__etiket">Sıradaki bölüm</span>
+    <span class="sonraki__ad">Yapımında Yer Aldıkları</span>
+    <span class="sonraki__ok"><svg class="ikon" aria-hidden="true"><use href="#i-ok"/></svg></span>
+  </a>
 </section>
 
 <!-- ============ KLİPLER ============ -->
-<section class="bolum bolum--klip" id="klipler" aria-labelledby="b-klip">
+<section class="bolum bolum--klip" id="klipler" data-sayfa="klipler" aria-labelledby="b-klip">
   <div class="bolum__bas">
     <div>
       <h2 class="baslik" id="b-klip" data-bol>Klipler</h2>
@@ -698,10 +757,15 @@
       <span class="klip__ad">7 Gen · Solo Piyano</span><span class="klip__yil">2024</span>
     </button>
   </div>
+  <a class="sonraki" href="#dersler" data-imlec="Git">
+    <span class="sonraki__etiket">Sıradaki bölüm</span>
+    <span class="sonraki__ad">Dersler</span>
+    <span class="sonraki__ok"><svg class="ikon" aria-hidden="true"><use href="#i-ok"/></svg></span>
+  </a>
 </section>
 
 <!-- ============ YAPIMINDA YER ALDIKLARI ============ -->
-<section class="bolum bolum--ters" id="yapim" aria-labelledby="b-yapim">
+<section class="bolum bolum--ters" id="yapim" data-sayfa="yapim" aria-labelledby="b-yapim">
   <div class="ters-panel">
     <div class="bolum__bas">
       <div>
@@ -1055,10 +1119,15 @@
     </div>
   </article></div>
   </div>
+  <a class="sonraki" href="#klipler" data-imlec="Git">
+    <span class="sonraki__etiket">Sıradaki bölüm</span>
+    <span class="sonraki__ad">Klipler</span>
+    <span class="sonraki__ok"><svg class="ikon" aria-hidden="true"><use href="#i-ok"/></svg></span>
+  </a>
 </section>
 
 <!-- ============ DERSLER ============ -->
-<section class="bolum" id="dersler" aria-labelledby="b-ders">
+<section class="bolum" id="dersler" data-sayfa="dersler" aria-labelledby="b-ders">
   <div class="ders-giris">
     <div class="ders-giris__resim"><img src="img/klip/kalp-4.webp" alt="Aydın Baş stüdyoda klavye başında" loading="lazy"></div>
     <div>
@@ -1165,10 +1234,15 @@
       <a class="ok-link" href="https://ig.me/m/bydinbas" target="_blank" rel="noopener noreferrer" data-imlec="Yaz">Ders için yaz <svg class="ikon" aria-hidden="true"><use href="#i-ok"/></svg></a></div>
   </article></div>
   </div>
+  <a class="sonraki" href="#satilik" data-imlec="Git">
+    <span class="sonraki__etiket">Sıradaki bölüm</span>
+    <span class="sonraki__ad">Satılık Aletler</span>
+    <span class="sonraki__ok"><svg class="ikon" aria-hidden="true"><use href="#i-ok"/></svg></span>
+  </a>
 </section>
 
 <!-- ============ SATILIK ============ -->
-<section class="bolum" id="satilik" aria-labelledby="b-satilik">
+<section class="bolum" id="satilik" data-sayfa="satilik" aria-labelledby="b-satilik">
   <div class="bolum__bas">
     <div>
       <h2 class="baslik" id="b-satilik" data-bol>Satılık Aletler</h2>
@@ -1209,10 +1283,15 @@
       <a class="ok-link" href="https://ig.me/m/bydinbas" target="_blank" rel="noopener noreferrer" data-imlec="Sor">Fiyat ve durum sor <svg class="ikon" aria-hidden="true"><use href="#i-ok"/></svg></a>
     </article>
   </div>
+  <a class="sonraki" href="#hakkimda" data-imlec="Git">
+    <span class="sonraki__etiket">Sıradaki bölüm</span>
+    <span class="sonraki__ad">Hakkımda</span>
+    <span class="sonraki__ok"><svg class="ikon" aria-hidden="true"><use href="#i-ok"/></svg></span>
+  </a>
 </section>
 
 <!-- ============ HAKKIMDA ============ -->
-<section class="bolum" id="hakkimda" aria-labelledby="b-hakkimda">
+<section class="bolum" id="hakkimda" data-sayfa="hakkimda" aria-labelledby="b-hakkimda">
   <div class="hakkinda">
     <div class="hakkinda__resim">
       <img src="img/kapak/yonca.webp" alt="Aydın Baş portresi, siyah beyaz" loading="lazy" width="640" height="640">
@@ -1230,10 +1309,15 @@
     <span class="zaman__cizgi" aria-hidden="true"><span></span></span>
     <li><b>1987</b><p>Seydişehir&#39;de doğdu.</p></li><li><b>2002</b><p>Ersay Üner ile ilk stüdyo çalışması.</p></li><li><b>2005</b><p>Klasik Batı Müziği; Prof. Dr. Yusif Mirişli ile piyano ve armoni.</p></li><li><b>2010</b><p>Bydin Sound stüdyosu kuruldu.</p></li><li><b>2014</b><p>EbruliMuharrem ile yurt içi ve yurt dışı projeler.</p></li><li><b>2015</b><p>Geniş Aile: Yapıştır film müziğinde düzenleme ve gitarlar.</p></li><li><b>2021</b><p>ÜÇ-GEN ile kendi serisi başladı; Gençgen ve 4 Gen.</p></li><li><b>2022</b><p>Ayşegül Topaç&#39;ın şiir albümü Sayfa 38&#39;in yapımı.</p></li><li><b>2024</b><p>7 Gen solo piyano, Renkler, Laçın, Kalp Atışım.</p></li><li><b>2025</b><p>Mutlu Keklik ile Biz Ney&#39;iz: Yol ve Hiç.</p></li><li><b>2026</b><p>Frekans albümü; 8 Gen hazırlıkta.</p></li>
   </ol>
+  <a class="sonraki" href="#sosyal" data-imlec="Git">
+    <span class="sonraki__etiket">Sıradaki bölüm</span>
+    <span class="sonraki__ad">Sosyal Medya</span>
+    <span class="sonraki__ok"><svg class="ikon" aria-hidden="true"><use href="#i-ok"/></svg></span>
+  </a>
 </section>
 
 <!-- ============ SOSYAL ============ -->
-<section class="bolum bolum--ters" id="sosyal" aria-labelledby="b-sosyal">
+<section class="bolum bolum--ters" id="sosyal" data-sayfa="sosyal" aria-labelledby="b-sosyal">
   <div class="ters-panel ters-panel--sosyal">
     <h2 class="baslik" id="b-sosyal" data-bol>Sosyal Medyalarım</h2>
     <div class="sosyal">
@@ -1258,16 +1342,27 @@
       <li><a href="https://www.instagram.com/akustik_evim/" target="_blank" rel="noopener noreferrer"><svg class="ikon" aria-hidden="true"><use href="#i-instagram"/></svg>Akustik Evim</a></li>
     </ul>
   </div>
+  <a class="sonraki" href="#ana" data-imlec="Git">
+    <span class="sonraki__etiket">Başa dön</span>
+    <span class="sonraki__ad">Ana Sayfa</span>
+    <span class="sonraki__ok"><svg class="ikon" aria-hidden="true"><use href="#i-ok"/></svg></span>
+  </a>
 </section>
 
 </main>
+
+<div class="gecis" aria-hidden="true">
+  <div class="gecis__perde gecis__perde--koyu"></div>
+  <div class="gecis__perde gecis__perde--kirmizi"></div>
+  <div class="gecis__orta"><span class="gecis__plak"></span><span class="gecis__ad"></span></div>
+</div>
 
 <footer class="alt">
   <p class="alt__dev" aria-label="Aydın Baş"><span>A</span><span>Y</span><span>D</span><span>I</span><span>N</span><span class="bosluk"> </span><span>B</span><span>A</span><span>Ş</span></p>
   <div class="alt__satir">
     <span>© 2026 Aydın Baş · Bydin Sound</span>
     <a href="https://ig.me/m/bydinbas" target="_blank" rel="noopener noreferrer">İş birliği ve dersler için yaz</a>
-    <a href="#ana" class="alt__yukari">Başa dön <svg class="ikon" aria-hidden="true"><use href="#i-ok"/></svg></a>
+    <a href="#ana" class="alt__yukari" data-yukari>Başa dön <svg class="ikon" aria-hidden="true"><use href="#i-ok"/></svg></a>
   </div>
 </footer>
 

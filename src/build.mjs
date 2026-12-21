@@ -36,6 +36,29 @@ copyFileSync(join(KOK, "src/tema.js"), join(PUB, "js/tema.js"));
 const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ikon = (ad, sinif = "ikon") => `<svg class="${sinif}" aria-hidden="true"><use href="#i-${ad}"/></svg>`;
+
+// ---- kategori sayfaları ----
+const sayfaSira = ["muzikleri", "yapim", "klipler", "dersler", "satilik", "hakkimda", "sosyal"];
+const sayfaAd = { ana: "Ana Sayfa", muzikleri: "Müzikleri", yapim: "Yapımında Yer Aldıkları", klipler: "Klipler", dersler: "Dersler", satilik: "Satılık Aletler", hakkimda: "Hakkımda", sosyal: "Sosyal Medya" };
+const kategoriler = [
+  { id: "muzikleri", img: "klip/lacin-1", alt: () => `${muzikler.length} yayın · kendi sesiyle` },
+  { id: "yapim", img: "kapak/sayfa-39", alt: () => "Söz, beste, beat" },
+  { id: "klipler", img: "klip/ozlemek-2", alt: () => "Klipler ve kareler" },
+  { id: "dersler", img: "klip/kalp-4", alt: () => "Canlı ve online" },
+  { id: "satilik", img: "klip/kalp-3", alt: () => "Denenmiş enstrümanlar" },
+  { id: "hakkimda", img: "kapak/yonca", alt: () => "Hikâye ve zaman çizgisi" },
+  { id: "sosyal", img: "klip/yaktim-2", alt: () => "Instagram ve YouTube" },
+];
+const sonraki = (id) => {
+  const i = sayfaSira.indexOf(id);
+  const s = sayfaSira[i + 1];
+  const hedef = s || "ana";
+  return `<a class="sonraki" href="#${hedef}" data-imlec="Git">
+    <span class="sonraki__etiket">${s ? "Sıradaki bölüm" : "Başa dön"}</span>
+    <span class="sonraki__ad">${esc(sayfaAd[hedef])}</span>
+    <span class="sonraki__ok">${ikon("ok")}</span>
+  </a>`;
+};
 const turAd = { album: "Albüm", ep: "EP", single: "Single" };
 const dis = 'target="_blank" rel="noopener noreferrer"';
 
@@ -212,7 +235,9 @@ ${sprite}
 </header>
 
 <div class="mobil-menu" id="mobil-menu" hidden>
+  <div class="mobil-menu__isik" aria-hidden="true"><span></span><span></span><span></span></div>
   <ul>
+    <li><a href="#ana">Ana Sayfa</a></li>
     <li><a href="#muzikleri">Müzikleri</a></li>
     <li><a href="#yapim">Yapımında Yer Aldıkları</a></li>
     <li><a href="#klipler">Klipler</a></li>
@@ -222,11 +247,13 @@ ${sprite}
     <li><a href="#hakkimda">Hakkımda</a></li>
     <li><a href="#sosyal">Sosyal Medya</a></li>
   </ul>
+  <p class="mobil-menu__alt"><a href="${linkler.instagram}" ${dis}>Instagram</a><a href="${linkler.youtube}" ${dis}>YouTube</a><a href="${linkler.spotify}" ${dis}>Spotify</a></p>
   <button class="mobil-menu__kapat" type="button" aria-label="Menüyü kapat">${ikon("kapat")}</button>
 </div>
 
 <main id="icerik">
 
+<div class="sayfa sayfa--ana" data-sayfa="ana">
 <!-- ============ GİRİŞ ============ -->
 <section class="giris" id="ana" aria-label="Giriş">
   <div class="giris__fon" aria-hidden="true">
@@ -251,15 +278,35 @@ ${sprite}
       <p class="giris__kapak-yazi">Laçın · 2024</p>
     </div>
   </div>
-  <a class="giris__asagi" href="#muzikleri" aria-label="Aşağı kaydır"><span></span></a>
+  <a class="giris__asagi" href="#kategoriler" aria-label="Bölümlere in"><span></span></a>
 </section>
 
 <div class="serit" aria-hidden="true">
   <div class="serit__ic">${[...seridAdlar, ...seridAdlar].map((a) => `<span>${esc(a)}</span><i></i>`).join("")}</div>
 </div>
 
+
+<!-- ============ KATEGORİLER ============ -->
+<section class="bolum kategoriler" id="kategoriler" aria-labelledby="b-kat">
+  <div class="bolum__bas">
+    <div>
+      <h2 class="baslik" id="b-kat" data-bol>Bölümler</h2>
+      <p class="bolum__ozet">Şarkılar, yapımlar, klipler, dersler… Birini seç, sahne değişsin.</p>
+    </div>
+  </div>
+  <ul class="kat-izgara">
+    ${kategoriler.map((k, i) => `<li><a class="kat kat--${k.id}" href="#${k.id}" data-imlec="Git">
+      <span class="kat__resim"><img src="img/${k.img}.webp" alt="" loading="lazy" decoding="async"></span>
+      <span class="kat__no">${String(i + 1).padStart(2, "0")}</span>
+      <span class="kat__yazi"><span class="kat__ad">${esc(sayfaAd[k.id])}</span><span class="kat__alt">${esc(k.alt())}</span></span>
+      <span class="kat__ok">${ikon("ok")}</span>
+    </a></li>`).join("")}
+  </ul>
+</section>
+</div>
+
 <!-- ============ MÜZİKLERİ ============ -->
-<section class="bolum" id="muzikleri" aria-labelledby="b-muzik">
+<section class="bolum" id="muzikleri" data-sayfa="muzikleri" aria-labelledby="b-muzik">
   <div class="bolum__bas">
     <div>
       <h2 class="baslik" id="b-muzik" data-bol>Müzikleri</h2>
@@ -274,10 +321,11 @@ ${sprite}
   <div class="spotify-cerceve">
     <iframe title="Aydın Baş — Spotify'da en çok dinlenenler" data-src="https://open.spotify.com/embed/artist/3QEAbhuAmO1qJut3lAHkgK?utm_source=generator&theme=0" width="100%" height="352" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
   </div>
+  ${sonraki("muzikleri")}
 </section>
 
 <!-- ============ KLİPLER ============ -->
-<section class="bolum bolum--klip" id="klipler" aria-labelledby="b-klip">
+<section class="bolum bolum--klip" id="klipler" data-sayfa="klipler" aria-labelledby="b-klip">
   <div class="bolum__bas">
     <div>
       <h2 class="baslik" id="b-klip" data-bol>Klipler</h2>
@@ -304,10 +352,11 @@ ${sprite}
       <span class="klip__ad">${esc(k.ad)}</span><span class="klip__yil">${k.yil}</span>
     </button>`).join("")}
   </div>
+  ${sonraki("klipler")}
 </section>
 
 <!-- ============ YAPIMINDA YER ALDIKLARI ============ -->
-<section class="bolum bolum--ters" id="yapim" aria-labelledby="b-yapim">
+<section class="bolum bolum--ters" id="yapim" data-sayfa="yapim" aria-labelledby="b-yapim">
   <div class="ters-panel">
     <div class="bolum__bas">
       <div>
@@ -321,10 +370,11 @@ ${sprite}
     </div>
     <div class="yapim-izgara">${yapimlar.map(yapimKart).join("")}</div>
   </div>
+  ${sonraki("yapim")}
 </section>
 
 <!-- ============ DERSLER ============ -->
-<section class="bolum" id="dersler" aria-labelledby="b-ders">
+<section class="bolum" id="dersler" data-sayfa="dersler" aria-labelledby="b-ders">
   <div class="ders-giris">
     <div class="ders-giris__resim"><img src="img/klip/kalp-4.webp" alt="Aydın Baş stüdyoda klavye başında" loading="lazy"></div>
     <div>
@@ -339,10 +389,11 @@ ${sprite}
   </div>
   ${dersPanel("canli", dersler.canli)}
   ${dersPanel("online", dersler.online)}
+  ${sonraki("dersler")}
 </section>
 
 <!-- ============ SATILIK ============ -->
-<section class="bolum" id="satilik" aria-labelledby="b-satilik">
+<section class="bolum" id="satilik" data-sayfa="satilik" aria-labelledby="b-satilik">
   <div class="bolum__bas">
     <div>
       <h2 class="baslik" id="b-satilik" data-bol>Satılık Aletler</h2>
@@ -358,10 +409,11 @@ ${sprite}
       <a class="ok-link" href="${linkler.dm}" ${dis} data-imlec="Sor">Fiyat ve durum sor ${ikon("ok")}</a>
     </article>`).join("")}
   </div>
+  ${sonraki("satilik")}
 </section>
 
 <!-- ============ HAKKIMDA ============ -->
-<section class="bolum" id="hakkimda" aria-labelledby="b-hakkimda">
+<section class="bolum" id="hakkimda" data-sayfa="hakkimda" aria-labelledby="b-hakkimda">
   <div class="hakkinda">
     <div class="hakkinda__resim">
       <img src="img/kapak/yonca.webp" alt="Aydın Baş portresi, siyah beyaz" loading="lazy" width="640" height="640">
@@ -379,10 +431,11 @@ ${sprite}
     <span class="zaman__cizgi" aria-hidden="true"><span></span></span>
     ${hakkinda.zaman.map((z) => `<li><b>${z.yil}</b><p>${esc(z.metin)}</p></li>`).join("")}
   </ol>
+  ${sonraki("hakkimda")}
 </section>
 
 <!-- ============ SOSYAL ============ -->
-<section class="bolum bolum--ters" id="sosyal" aria-labelledby="b-sosyal">
+<section class="bolum bolum--ters" id="sosyal" data-sayfa="sosyal" aria-labelledby="b-sosyal">
   <div class="ters-panel ters-panel--sosyal">
     <h2 class="baslik" id="b-sosyal" data-bol>Sosyal Medyalarım</h2>
     <div class="sosyal">
@@ -407,16 +460,23 @@ ${sprite}
       <li><a href="${linkler.akustikEvim}" ${dis}>${ikon("instagram")}Akustik Evim</a></li>
     </ul>
   </div>
+  ${sonraki("sosyal")}
 </section>
 
 </main>
+
+<div class="gecis" aria-hidden="true">
+  <div class="gecis__perde gecis__perde--koyu"></div>
+  <div class="gecis__perde gecis__perde--kirmizi"></div>
+  <div class="gecis__orta"><span class="gecis__plak"></span><span class="gecis__ad"></span></div>
+</div>
 
 <footer class="alt">
   <p class="alt__dev" aria-label="Aydın Baş">${[..."AYDIN BAŞ"].map((h) => (h === " " ? '<span class="bosluk"> </span>' : `<span>${isimHarf(h)}</span>`)).join("")}</p>
   <div class="alt__satir">
     <span>© ${new Date().getFullYear()} Aydın Baş · Bydin Sound</span>
     <a href="${linkler.dm}" ${dis}>İş birliği ve dersler için yaz</a>
-    <a href="#ana" class="alt__yukari">Başa dön ${ikon("ok")}</a>
+    <a href="#ana" class="alt__yukari" data-yukari>Başa dön ${ikon("ok")}</a>
   </div>
 </footer>
 

@@ -45,7 +45,6 @@
       var sp = new SplitText(b, { type: "lines", linesClass: "satir-bol", mask: "lines" });
       b._satirlar = sp.lines;
       gsap.set(b, { opacity: 1 });
-      gsap.set(sp.lines, { yPercent: 105 });
     });
   }
   d.classList.add("hazir");
@@ -84,27 +83,108 @@
       .to(".acilis__orta", { scale: 0.4, opacity: 0, duration: 0.55, ease: "power3.in" }, ">-0.05")
       .to(".perde--sol", { xPercent: -104, duration: 1.3, ease: "expo.inOut" }, ">-0.15")
       .to(".perde--sag", { xPercent: 104, duration: 1.3, ease: "expo.inOut" }, "<")
-      .add(girisAnimasyonu(), "<0.35");
+      .add(girisAnimasyonu(), "<0.35")
+      .add(function () { sahneKur(gorunen); }, "<");
     acilis.addEventListener("click", function () { if (!atla) { atla = true; tl.timeScale(4); } });
   } else {
     girisAnimasyonu();
   }
 
-  /* ---------------- bağlantılar → yumuşak kaydırma ---------------- */
+  /* ---------------- kategori sayfaları: #bölüm → kendi sayfası, perdeli geçiş ---------------- */
+  var SAYFALAR = ["ana", "muzikleri", "yapim", "klipler", "dersler", "satilik", "hakkimda", "sosyal"];
+  var SAYFA_AD = { ana: "Aydın Baş", muzikleri: "Müzikleri", yapim: "Yapımında Yer Aldıkları", klipler: "Klipler", dersler: "Dersler", satilik: "Satılık Aletler", hakkimda: "Hakkımda", sosyal: "Sosyal Medya" };
+  var ilkBaslik = document.title;
+  function sayfaBul(hash) {
+    var h = (hash || "").replace(/^#/, "");
+    if (!h || h === "ana") return "ana";
+    if (h === "canli-dersler" || h === "online-dersler") return "dersler";
+    if (SAYFALAR.indexOf(h) > -1) return h;
+    var el = document.getElementById(h);
+    var s = el && el.closest("[data-sayfa]");
+    return s ? s.getAttribute("data-sayfa") : "ana";
+  }
+  var gorunen = sayfaBul(location.hash);
+  d.setAttribute("data-gorunum", gorunen);
+
+  function basaDon(hemen) {
+    if (lenis) lenis.scrollTo(0, { duration: hemen ? 0 : 1.5, immediate: !!hemen, force: true });
+    else window.scrollTo({ top: 0, behavior: az || hemen ? "auto" : "smooth" });
+  }
+
+  var gecis = $(".gecis");
+  var gecisAd = $(".gecis__ad");
+  var gecisTl = null;
+
+  function sayfaGoster(ad, hash) {
+    d.setAttribute("data-gorunum", ad);
+    gorunen = ad;
+    if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
+    window.scrollTo(0, 0);
+    ust.classList.remove("gizli");
+    if (hash === "#online-dersler") sekmeSec("online", true);
+    else if (hash === "#canli-dersler") sekmeSec("canli", true);
+    menuAktif(ad);
+    document.title = ad === "ana" ? ilkBaslik : SAYFA_AD[ad] + " — Aydın Baş";
+    ScrollTrigger.refresh();
+    filtreIsaret(); sekmeIsaret(); kareYenile();
+    // sayfa içi bir yere işaret ediyorsa (ör. #kategoriler) oraya in
+    var alt = hash && hash.length > 1 && SAYFALAR.indexOf(hash.slice(1)) < 0 && !/dersler$/.test(hash) ? $(hash) : null;
+    if (alt) git(alt, true);
+    // ekran okuyucu ve klavye için odak yeni sayfanın başlığına
+    var kok = $('[data-sayfa="' + ad + '"]');
+    var bas = kok && $("h1, h2", kok);
+    if (bas) { bas.setAttribute("tabindex", "-1"); bas.focus({ preventScroll: true }); }
+  }
+
+  function sayfaGec(ad, hash) {
+    if (gecisTl) gecisTl.progress(1);
+    if (az || !gecis) { sahneSok(); sayfaGoster(ad, hash); sahneKur(ad); return; }
+    gecisAd.innerHTML = "";
+    SAYFA_AD[ad].split(" ").forEach(function (k, i) {
+      var sp = document.createElement("span");
+      sp.textContent = (i ? "\u00a0" : "") + k;
+      gecisAd.appendChild(sp);
+    });
+    var kelimeler = $$("span", gecisAd);
+    if (lenis) lenis.stop();
+    gecis.classList.add("aktif");
+    gecisTl = gsap.timeline({ defaults: { ease: "expo.inOut" }, onComplete: function () { gecis.classList.remove("aktif"); gsap.set(gecis, { visibility: "hidden" }); if (lenis) lenis.start(); gecisTl = null; } });
+    gecisTl.set(gecis, { visibility: "visible" })
+      .fromTo(".gecis__perde--koyu", { clipPath: "inset(100% 0% 0% 0% round 60vw 60vw 0vw 0vw)" }, { clipPath: "inset(0% 0% 0% 0% round 0vw 0vw 0vw 0vw)", duration: 0.62 }, 0)
+      .fromTo(".gecis__perde--kirmizi", { clipPath: "inset(100% 0% 0% 0% round 60vw 60vw 0vw 0vw)" }, { clipPath: "inset(0% 0% 0% 0% round 0vw 0vw 0vw 0vw)", duration: 0.62 }, 0.08)
+      .fromTo(".gecis__plak", { opacity: 0, scale: 0.4, rotate: -120 }, { opacity: 1, scale: 1, rotate: 0, duration: 0.7, ease: "back.out(1.6)" }, 0.34)
+      .fromTo(kelimeler, { yPercent: 110 }, { yPercent: 0, duration: 0.6, stagger: 0.06, ease: "expo.out" }, 0.4)
+      .add(function () { sahneSok(); sayfaGoster(ad, hash); }, 0.78)
+      .add(function () { sahneKur(ad); }, 1.0)
+      .to(kelimeler, { yPercent: -110, duration: 0.42, stagger: 0.04, ease: "power3.in" }, 0.98)
+      .to(".gecis__plak", { opacity: 0, scale: 0.6, duration: 0.4, ease: "power3.in" }, 1.0)
+      .to(".gecis__perde--kirmizi", { clipPath: "inset(0% 0% 100% 0% round 0vw 0vw 60vw 60vw)", duration: 0.7 }, 1.12)
+      .to(".gecis__perde--koyu", { clipPath: "inset(0% 0% 100% 0% round 0vw 0vw 60vw 60vw)", duration: 0.7 }, 1.2);
+  }
+
   document.addEventListener("click", function (e) {
     var a = e.target.closest('a[href^="#"]');
     if (!a) return;
     var id = a.getAttribute("href");
     if (id === "#") return;
-    var hedef = id === "#ana" ? document.body : $(id);
-    if (!hedef) return;
     e.preventDefault();
-    if (a.dataset.sekme) { sekmeSec(a.dataset.sekme, true); hedef = $("#dersler"); }
     mobilKapat();
     acilirKapat();
-    if (id === "#ana") { if (lenis) lenis.scrollTo(0, { duration: 1.5 }); else window.scrollTo({ top: 0, behavior: az ? "auto" : "smooth" }); }
-    else git(hedef);
-    history.replaceState(null, "", id);
+    if (a.hasAttribute("data-yukari")) { basaDon(); return; }
+    var ad = sayfaBul(id);
+    if (ad === gorunen) {
+      if (a.dataset.sekme) sekmeSec(a.dataset.sekme);
+      var hedef = SAYFALAR.indexOf(id.slice(1)) > -1 || a.dataset.sekme ? null : $(id);
+      if (hedef) git(hedef); else basaDon();
+      history.replaceState(null, "", ad === "ana" && !hedef ? location.pathname + location.search : id);
+      return;
+    }
+    history.pushState(null, "", ad === "ana" && id === "#ana" ? location.pathname + location.search : id);
+    sayfaGec(ad, id);
+  });
+  window.addEventListener("popstate", function () {
+    var ad = sayfaBul(location.hash);
+    if (ad !== gorunen) sayfaGec(ad, location.hash);
   });
 
   /* ---------------- menü: gizle/göster, aktif bölüm işareti ---------------- */
@@ -129,25 +209,19 @@
     isaret.style.translate = (r.left - m.left + r.width / 2 - 3) + "px 0";
     isaret.style.opacity = 1;
   }
-  ["muzikleri", "klipler", "yapim", "dersler", "satilik", "hakkimda"].forEach(function (id) {
-    var bolum = document.getElementById(id);
-    var link = $('[data-bolum="' + id + '"]');
-    if (!bolum || !link) return;
-    ScrollTrigger.create({
-      trigger: bolum, start: "top 45%", end: "bottom 45%",
-      onToggle: function (self) {
-        if (self.isActive) {
-          $$(".menu .aktif").forEach(function (x) { x.classList.remove("aktif"); });
-          link.classList.add("aktif");
-          aktifLink = link;
-        } else if (aktifLink === link) {
-          link.classList.remove("aktif");
-          aktifLink = null;
-        }
-        menuIsaretGuncelle();
-      },
+  // Menüde açık olan kategori işaretlenir (kaydırmaya göre değil, sayfaya göre)
+  function menuAktif(ad) {
+    $$(".menu .aktif").forEach(function (x) { x.classList.remove("aktif"); });
+    aktifLink = $('.menu [data-bolum="' + ad + '"]');
+    if (aktifLink) aktifLink.classList.add("aktif");
+    $$('.menu a[href^="#"], .mobil-menu ul a').forEach(function (a) {
+      var h = a.getAttribute("href");
+      if (sayfaBul(h) === ad && !(ad === "ana" && h !== "#ana")) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
     });
-  });
+    menuIsaretGuncelle();
+  }
+  menuAktif(gorunen);
   window.addEventListener("resize", function () { menuIsaretGuncelle(); filtreIsaret(); sekmeIsaret(); });
 
   /* ---------------- Dersler açılır menüsü ---------------- */
@@ -264,10 +338,6 @@
       });
       $(".giris").addEventListener("pointerleave", function () { rx(0); ry(0); });
     }
-    var gTetik = { trigger: ".giris", start: "top top", end: "bottom top", scrub: true };
-    gsap.to(".giris__fonresim", { yPercent: 14, scale: 1.08, ease: "none", scrollTrigger: gTetik });
-    gsap.to(".giris__icerik", { y: -90, opacity: 0.15, ease: "none", scrollTrigger: gTetik });
-    gsap.to(".giris__sahne", { y: -150, rotate: -5, ease: "none", scrollTrigger: gTetik });
   }
 
   /* ---------------- şarkı şeridi: kaydırma hızına göre hızlanır, yön değiştirir ---------------- */
@@ -284,47 +354,9 @@
     });
   }
 
-  /* ---------------- bölüm başlıkları: satır satır yükselir ---------------- */
-  if (!az) {
-    bolBasliklar.forEach(function (b) {
-      gsap.to(b._satirlar, { yPercent: 0, duration: 1.2, stagger: 0.1, scrollTrigger: { trigger: b, start: "top 88%" } });
-      var ozet = b.parentElement && $(".bolum__ozet", b.parentElement);
-      if (ozet) gsap.from(ozet, { y: 24, opacity: 0, duration: 1, delay: 0.15, scrollTrigger: { trigger: b, start: "top 88%" } });
-    });
-  }
-
-  /* ---------------- kartlar: toplu, sırayla belirme ---------------- */
-  function topluBelir(secici, ek) {
-    var el = $$(secici).filter(function (x) { return !x.closest("[hidden]"); });
-    if (!el.length || az) return;
-    gsap.set(el, Object.assign({ opacity: 0, y: 50, scale: 0.96 }, ek || {}));
-    ScrollTrigger.batch(el, {
-      start: "top 92%", once: true,
-      onEnter: function (b) { gsap.to(b, { opacity: 1, y: 0, scale: 1, rotate: 0, duration: 1, stagger: 0.07, overwrite: true, clearProps: "opacity,transform,translate,rotate,scale" }); },
-    });
-  }
-  topluBelir(".kart-muzik");
-  topluBelir(".kart-yapim", { rotate: -2 });
-  topluBelir(".klip");
-  topluBelir(".kart-ders");
-  topluBelir(".kart-alet");
-  topluBelir(".sayi");
-  topluBelir(".sosyal__kart", { y: 90 });
-  topluBelir(".sosyal__diger li");
-
-
-  /* ---------------- görsel açılışları (yuvarlak köşeli maske) ---------------- */
-  if (!az) {
-    $$(".ders-giris__resim, .hakkinda__resim").forEach(function (k) {
-      var img = $("img", k);
-      gsap.fromTo(k, { clipPath: "inset(14% 10% 14% 10% round 60px)" }, { clipPath: "inset(0% 0% 0% 0% round 44px)", duration: 1.6, ease: "expo.inOut", scrollTrigger: { trigger: k, start: "top 85%" } });
-      gsap.fromTo(img, { scale: 1.3 }, { scale: 1, duration: 1.8, ease: "expo.inOut", scrollTrigger: { trigger: k, start: "top 85%" } });
-    });
-    gsap.fromTo(".ders-giris__resim img", { yPercent: -8 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: ".ders-giris", start: "top bottom", end: "bottom top", scrub: true } });
-  }
-
   /* ---------------- klip kareleri: kendi içinde yatay kayan şerit (sayfayı kilitlemez) ---------------- */
   var pin = $(".kare-pin");
+  var kareYenile = function () {};
   if (pin) {
     var oklar = $$(".kare-ok");
     var okDurum = function () {
@@ -362,10 +394,11 @@
       gsap.to(pin, { scrollLeft: pin.scrollLeft - s.hiz * 14, duration: 0.9, ease: "power3.out", onComplete: function () { pin.classList.remove("surukleniyor"); } });
     });
 
+    kareYenile = function () { okDurum(); if (paralaks) paralaks(); };
+    var paralaks = null;
     if (!az) {
-      // Kareler görünür olunca yandan süzülerek gelir; görüntü içinde hafif paralaks
-      gsap.from($$(".kare", pin), { x: 120, opacity: 0, duration: 1.2, stagger: 0.08, clearProps: "transform,opacity", scrollTrigger: { trigger: pin, start: "top 85%" } });
-      var paralaks = function () {
+      // Kare görüntülerinde yatay kaydırmaya bağlı hafif paralaks
+      paralaks = function () {
         var g = innerWidth;
         $$(".kare__ic img", pin).forEach(function (img) {
           var r = img.parentNode.getBoundingClientRect();
@@ -474,25 +507,6 @@
     });
   }
 
-  /* ---------------- sayaçlar ---------------- */
-  $$("[data-sayac]").forEach(function (s) {
-    var hedef = +s.dataset.sayac;
-    if (az) { s.textContent = hedef; return; }
-    var o = { v: 0 };
-    ScrollTrigger.create({
-      trigger: s, start: "top 90%", once: true,
-      onEnter: function () { gsap.to(o, { v: hedef, duration: 2.2, ease: "power2.out", onUpdate: function () { s.textContent = Math.round(o.v); } }); },
-    });
-  });
-
-  /* ---------------- zaman çizgisi ---------------- */
-  if (!az) {
-    gsap.to(".zaman__cizgi span", { scaleY: 1, ease: "none", scrollTrigger: { trigger: ".zaman", start: "top 70%", end: "bottom 60%", scrub: true } });
-    $$(".zaman li").forEach(function (li) {
-      gsap.from(li, { x: -30, opacity: 0, duration: 0.9, scrollTrigger: { trigger: li, start: "top 85%" } });
-    });
-  }
-
   /* ---------------- alt bilgi: dev isim harf harf ---------------- */
   if (!az) {
     gsap.from(".alt__dev span", { yPercent: 100, opacity: 0, rotate: 8, stagger: 0.05, duration: 1.2, clearProps: "opacity,transform,translate,rotate,scale", scrollTrigger: { trigger: ".alt", start: "top 85%" } });
@@ -508,7 +522,7 @@
       ilerleme.classList.toggle("gorunur", self.scroll() > 700);
     },
   });
-  ilerleme.addEventListener("click", function () { if (lenis) lenis.scrollTo(0, { duration: 1.8 }); else window.scrollTo({ top: 0, behavior: az ? "auto" : "smooth" }); });
+  ilerleme.addEventListener("click", function () { basaDon(); });
 
   /* ---------------- Spotify: görünür olunca yükle ---------------- */
   var sf = $(".spotify-cerceve iframe");
@@ -538,10 +552,89 @@
   $(".izleyici__kapat").addEventListener("click", klipKapat);
   $$("[data-yt]").forEach(function (b) { b.addEventListener("click", function () { klipAc(b.dataset.yt); }); });
 
-  /* ---------------- yerleşim tazele ---------------- */
-  window.addEventListener("load", function () { ScrollTrigger.refresh(); menuIsaretGuncelle(); filtreIsaret(); });
-  if (location.hash && location.hash.length > 1 && !acilisVar) {
-    var ilk = $(location.hash === "#online-dersler" || location.hash === "#canli-dersler" ? "#dersler" : location.hash);
-    if (ilk) setTimeout(function () { git(ilk, true); }, 60);
+  /* ---------------- sahne: açılan sayfanın animasyonları (her girişte yeniden kurulur) ---------------- */
+  var sahne = null;
+  function sahneSok() { if (sahne) { sahne.revert(); sahne = null; } }
+  function topluBelir(kok, secici, ek) {
+    var el = $$(secici, kok).filter(function (x) { return !x.closest("[hidden]"); });
+    if (!el.length) return;
+    gsap.set(el, Object.assign({ opacity: 0, y: 50, scale: 0.96 }, ek || {}));
+    ScrollTrigger.batch(el, {
+      start: "top 92%", once: true,
+      onEnter: function (b) { gsap.to(b, { opacity: 1, y: 0, scale: 1, rotate: 0, duration: 1, stagger: 0.07, overwrite: true, clearProps: "opacity,transform,translate,rotate,scale" }); },
+    });
   }
+  function sahneKur(ad) {
+    sahneSok();
+    var kok = $('[data-sayfa="' + ad + '"]');
+    if (!kok) return;
+    // sayaçlar: hareket azaltılmışsa doğrudan son değer
+    $$("[data-sayac]", kok).forEach(function (s) { s.textContent = az ? s.dataset.sayac : "0"; });
+    if (az) return;
+    sahne = gsap.context(function () {
+      if (ad === "ana") {
+        var gTetik = { trigger: ".giris", start: "top top", end: "bottom top", scrub: true };
+        gsap.to(".giris__fonresim", { yPercent: 14, scale: 1.08, ease: "none", scrollTrigger: gTetik });
+        gsap.to(".giris__icerik", { y: -90, opacity: 0.15, ease: "none", scrollTrigger: gTetik });
+        gsap.to(".giris__sahne", { y: -150, rotate: -5, ease: "none", scrollTrigger: gTetik });
+        topluBelir(kok, ".kat-izgara li", { y: 70 });
+      }
+
+      // bölüm başlıkları satır satır yükselir, özet ardından gelir
+      $$("[data-bol]", kok).forEach(function (b) {
+        if (!b._satirlar) return;
+        gsap.fromTo(b._satirlar, { yPercent: 105 }, { yPercent: 0, duration: 1.2, stagger: 0.1, scrollTrigger: { trigger: b, start: "top 88%" } });
+        var ozet = b.parentElement && $(".bolum__ozet", b.parentElement);
+        if (ozet) gsap.from(ozet, { y: 24, opacity: 0, duration: 1, delay: 0.15, scrollTrigger: { trigger: b, start: "top 88%" } });
+      });
+
+      topluBelir(kok, ".kart-muzik");
+      topluBelir(kok, ".kart-yapim", { rotate: -2 });
+      topluBelir(kok, ".klip");
+      topluBelir(kok, ".kart-ders");
+      topluBelir(kok, ".kart-alet");
+      topluBelir(kok, ".sayi");
+      topluBelir(kok, ".sosyal__kart", { y: 90 });
+      topluBelir(kok, ".sosyal__diger li");
+      topluBelir(kok, ".rol-ozet span");
+      topluBelir(kok, ".sonraki", { y: 40, scale: 1 });
+
+      // görsel açılışları (yuvarlak köşeli maske)
+      $$(".ders-giris__resim, .hakkinda__resim", kok).forEach(function (k) {
+        var img = $("img", k);
+        gsap.fromTo(k, { clipPath: "inset(14% 10% 14% 10% round 60px)" }, { clipPath: "inset(0% 0% 0% 0% round 44px)", duration: 1.6, ease: "expo.inOut", scrollTrigger: { trigger: k, start: "top 85%" } });
+        gsap.fromTo(img, { scale: 1.3 }, { scale: 1, duration: 1.8, ease: "expo.inOut", scrollTrigger: { trigger: k, start: "top 85%" } });
+      });
+      if (ad === "dersler") gsap.fromTo(".ders-giris__resim img", { yPercent: -8 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: ".ders-giris", start: "top bottom", end: "bottom top", scrub: true } });
+
+      // klip kareleri yandan süzülerek gelir
+      var kareler = $$(".kare", kok);
+      if (kareler.length) gsap.from(kareler, { x: 120, opacity: 0, duration: 1.2, stagger: 0.08, clearProps: "transform,opacity", scrollTrigger: { trigger: ".kare-pin", start: "top 85%" } });
+
+      // sayaçlar
+      $$("[data-sayac]", kok).forEach(function (s) {
+        var o = { v: 0 };
+        ScrollTrigger.create({
+          trigger: s, start: "top 90%", once: true,
+          onEnter: function () { gsap.to(o, { v: +s.dataset.sayac, duration: 2.2, ease: "power2.out", onUpdate: function () { s.textContent = Math.round(o.v); } }); },
+        });
+      });
+
+      // zaman çizgisi
+      if ($(".zaman", kok)) {
+        gsap.to(".zaman__cizgi span", { scaleY: 1, ease: "none", scrollTrigger: { trigger: ".zaman", start: "top 70%", end: "bottom 60%", scrub: true } });
+        $$(".zaman li", kok).forEach(function (li) {
+          gsap.from(li, { x: -30, opacity: 0, duration: 0.9, scrollTrigger: { trigger: li, start: "top 85%" } });
+        });
+      }
+    }, kok);
+  }
+
+  /* ---------------- yerleşim tazele + ilk sayfa ---------------- */
+  window.addEventListener("load", function () { ScrollTrigger.refresh(); menuIsaretGuncelle(); filtreIsaret(); kareYenile(); });
+  if (!acilisVar) sahneKur(gorunen);
+  if (gorunen !== "ana") document.title = SAYFA_AD[gorunen] + " — Aydın Baş";
+  // ana sayfa içi bir yere (ör. #kategoriler) doğrudan gelindiyse oraya in
+  var ilkHedef = location.hash.length > 1 && SAYFALAR.indexOf(location.hash.slice(1)) < 0 && !/dersler$/.test(location.hash) ? $(location.hash) : null;
+  if (ilkHedef && !acilisVar) setTimeout(function () { git(ilkHedef, true); }, 60);
 })();

@@ -4,6 +4,11 @@
   var d = document.documentElement;
   d.classList.add("js");
   d.setAttribute("data-tema", "koyu");
+  // Kategori sayfası: adres çubuğundaki #bölüm ilk boyamada gösterilir
+  var h = (location.hash || "").slice(1);
+  var sayfalar = ["muzikleri", "yapim", "klipler", "dersler", "satilik", "hakkimda", "sosyal"];
+  if (h === "canli-dersler" || h === "online-dersler") h = "dersler";
+  d.setAttribute("data-gorunum", sayfalar.indexOf(h) > -1 ? h : "ana");
   try {
     if (sessionStorage.getItem("acilis")) d.classList.add("acilis-goruldu");
   } catch (e) {}
